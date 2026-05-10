@@ -1,38 +1,252 @@
-.App {
-  text-align: center;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+body {
+  font-family: Arial, sans-serif;
+  background: #050816;
+  overflow-x: hidden;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.main-container {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+/* Animated Background */
+
+.background-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: linear-gradient(135deg,
+      #050816,
+      #0f172a,
+      #111827);
+}
+
+.background-animation span {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  animation: animate 20s linear infinite;
+  bottom: -150px;
+}
+
+.background-animation span:nth-child(1) {
+  left: 10%;
+  width: 80px;
+  height: 80px;
+  background: rgba(0, 255, 255, 0.12);
+  animation-duration: 18s;
+}
+
+.background-animation span:nth-child(2) {
+  left: 25%;
+  width: 120px;
+  height: 120px;
+  background: rgba(59, 130, 246, 0.15);
+  animation-duration: 25s;
+}
+
+.background-animation span:nth-child(3) {
+  left: 40%;
+  width: 60px;
+  height: 60px;
+  background: rgba(168, 85, 247, 0.15);
+  animation-duration: 15s;
+}
+
+.background-animation span:nth-child(4) {
+  left: 60%;
+  width: 150px;
+  height: 150px;
+  background: rgba(14, 165, 233, 0.12);
+  animation-duration: 30s;
+}
+
+.background-animation span:nth-child(5) {
+  left: 75%;
+  width: 90px;
+  height: 90px;
+  background: rgba(99, 102, 241, 0.12);
+  animation-duration: 22s;
+}
+
+.background-animation span:nth-child(6) {
+  left: 90%;
+  width: 110px;
+  height: 110px;
+  background: rgba(6, 182, 212, 0.12);
+  animation-duration: 28s;
+}
+
+@keyframes animate {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
   }
-  to {
-    transform: rotate(360deg);
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-1200px) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* Section */
+
+.section {
+  padding: 80px 20px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Title */
+
+.section-title {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.main-title {
+  font-size: 52px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  color: #cbd5e1;
+  font-size: 18px;
+}
+
+/* Info Cards */
+
+.info-item {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 35px;
+  text-align: center;
+  transition: 0.4s;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-item:hover {
+  transform: translateY(-8px);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.info-item i {
+  font-size: 40px;
+  color: #38bdf8;
+  margin-bottom: 20px;
+}
+
+.info-item h3 {
+  margin-bottom: 10px;
+  font-size: 24px;
+}
+
+.info-item p {
+  color: #cbd5e1;
+}
+
+/* Form */
+
+.php-email-form {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 40px;
+  border-radius: 25px;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.form-control {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: white !important;
+  padding: 14px !important;
+  border-radius: 12px !important;
+}
+
+.form-control::placeholder {
+  color: #cbd5e1 !important;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.5) !important;
+  border-color: #38bdf8 !important;
+}
+
+/* Button */
+
+.submit-btn {
+  background: linear-gradient(135deg,
+      #0ea5e9,
+      #2563eb);
+  border: none;
+  color: white;
+  padding: 14px 40px;
+  border-radius: 50px;
+  font-size: 18px;
+  transition: 0.4s;
+}
+
+.submit-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+}
+
+/* Footer */
+
+.footer {
+  text-align: center;
+  padding: 30px 20px;
+  color: #cbd5e1;
+  position: relative;
+  z-index: 2;
+}
+
+.social-links {
+  margin-top: 15px;
+}
+
+.social-links a {
+  color: white;
+  margin: 0 12px;
+  font-size: 22px;
+  transition: 0.3s;
+}
+
+.social-links a:hover {
+  color: #38bdf8;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+  .main-title {
+    font-size: 34px;
+  }
+
+  .subtitle {
+    font-size: 16px;
+  }
+
+  .php-email-form {
+    padding: 25px;
   }
 }
